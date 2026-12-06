@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbfbfd">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>服务暂时不可用 — Chingtsi</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --qc-bg:#fbfbfd; --qc-text:#1d1d1f; --qc-sub:#6e6e73;
+  --qc-line:#d2d2d7;
+  --qc-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Helvetica","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+html { -webkit-text-size-adjust:100%; }
+body {
+  font-family:var(--qc-font);
+  background:var(--qc-bg);
+  color:var(--qc-text);
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  letter-spacing:-.01em;
+  line-height:1.5;
+}
+a { color:#0071e3; text-decoration:none; }
+
+.err-wrap {
+  flex:1 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  padding:88px 24px 110px;
+}
+.err-inner { max-width:620px; width:100%; text-align:center; }
+.err-code {
+  font-size:12px; font-weight:600; letter-spacing:.18em;
+  color:#86868b; text-transform:uppercase; margin-bottom:18px;
+}
+.err-title {
+  font-size:40px; line-height:1.15; font-weight:600;
+  letter-spacing:-.015em; color:var(--qc-text); margin:0 0 14px;
+}
+.err-text {
+  font-size:16px; line-height:1.6; color:#6e6e73; margin:0 auto 30px;
+  max-width:480px;
+}
+.err-btn {
+  display:inline-block; text-decoration:none;
+  background:#1d1d1f; color:#fff; border:none; border-radius:980px;
+  padding:11px 26px; font-size:14px; font-weight:500;
+  font-family:inherit; cursor:pointer;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.err-btn:hover { opacity:.86; }
+.err-btn:active { transform:scale(.98); }
+
+footer {
+  flex:0 0 auto;
+  padding:22px 20px 26px;
+  text-align:center;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:.01em;
+  color:#86868b;
+}
+
+@media (max-width:640px) {
+  .err-wrap { padding:56px 20px 80px; }
+  .err-title { font-size:30px; }
+  .err-text { font-size:15px; }
+}
+</style>
+</head>
+<body>
+<main class="err-wrap">
+  <div class="err-inner">
+    <div class="err-code">503</div>
+    <h1 class="err-title" id="errTitle">服务暂时不可用</h1>
+    <p class="err-text" id="errText">服务正在调整中，请稍后再试。</p>
+  </div>
+</main>
+<footer>Chingtsi Studio</footer>
+<script>
+(function () {
+  var D = {
+    "zh": { t: "服务暂时不可用", x: "服务正在调整中，请稍后再试。" },
+    "en": { t: "This service is temporarily unavailable.", x: "We're making some adjustments. Please try again later." }
+  };
+  var lang = (navigator.language || "zh").toLowerCase();
+  var zh = lang.indexOf("zh") === 0;
+  var d = zh ? D.zh : D.en;
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.title = d.t + " — Chingtsi";
+  document.getElementById("errTitle").textContent = d.t;
+  document.getElementById("errText").textContent = d.x;
+})();
+</script>
+</body>
+</html>
